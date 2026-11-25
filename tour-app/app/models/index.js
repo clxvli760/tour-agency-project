@@ -17,7 +17,14 @@ const db = {};
 db.Sequelize = Sequelize;
 db.sequelize = sequelize;
 
-// Модели предметной области «Тур Агентство»
-db.tours = require("./tour.model.js")(sequelize, Sequelize);
+//Регистрация моделей 
+db.country = require("./country.model.js")(sequelize, Sequelize);
+db.tourOperator = require("./tour-operator.model.js")(sequelize, Sequelize);
+db.tour = require("./tour.model.js")(sequelize, Sequelize);
+db.client = require("./client.model.js")(sequelize, Sequelize);
+db.employee = require("./employee.model.js")(sequelize, Sequelize);
+db.order = require("./order.model.js")(sequelize, Sequelize);
+db.orderTour = require("./order-tour.model.js")(sequelize, Sequelize);
+
 
 module.exports = db;
