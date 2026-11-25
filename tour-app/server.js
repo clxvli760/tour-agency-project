@@ -15,7 +15,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Подключение к БД через Sequelize
 const db = require("./app/models");
-db.sequelize.sync()
+db.sequelize.sync({ alter: true })
   .then(() => {
     console.log("Synced db.");
   })
