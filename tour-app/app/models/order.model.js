@@ -41,17 +41,6 @@ module.exports = (sequelize, Sequelize) => {
         tableName: "orders"
     });
 
-    // R3: Заказ принадлежит Клиенту
-    Order.belongsTo(sequelize.models.client, {
-        foreignKey: "clientCode",
-        as: "client"
-    });
-
-    // R4: Заказ принадлежит Сотруднику
-    Order.belongsTo(sequelize.models.employee, {
-        foreignKey: "employeeCode",
-        as: "employee"
-    });
-
+    
     return Order;
 };

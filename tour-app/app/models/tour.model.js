@@ -51,17 +51,6 @@ module.exports = (sequelize, Sequelize) => {
         tableName: "tours"
     });
 
-    // R1: Тур принадлежит Стране
-    Tour.belongsTo(sequelize.models.country, {
-        foreignKey: "countryCode",
-        as: "country"
-    });
-
-    // R2: Тур принадлежит Туроператору
-    Tour.belongsTo(sequelize.models.tourOperator, {
-        foreignKey: "operatorCode",
-        as: "operator"
-    });
-
+   
     return Tour;
 };

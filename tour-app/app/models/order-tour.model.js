@@ -24,17 +24,7 @@ module.exports = (sequelize, Sequelize) => {
         timestamps: false
     });
 
-    // R5: Тур в заказе принадлежит Заказу
-    OrderTour.belongsTo(sequelize.models.order, {
-        foreignKey: "orderNumber",
-        as: "order"
-    });
-
-    // R6: Тур в заказе принадлежит Туру
-    OrderTour.belongsTo(sequelize.models.tour, {
-        foreignKey: "tourCode",
-        as: "tour"
-    });
+   
 
     return OrderTour;
 };
