@@ -26,7 +26,7 @@ db.employee = require("./employee.model.js")(sequelize, Sequelize);
 db.order = require("./order.model.js")(sequelize, Sequelize);
 db.orderTour = require("./order-tour.model.js")(sequelize, Sequelize);
 
-// Связи — в отдельном файле (как в методичке ЛР №10)
+// Связи 
 require("./references.model.js")(db);
 
 
