@@ -28,8 +28,11 @@ app.get("/", (req, res) => {
   res.json({ message: "Welcome to tour-agency application." });
 });
 
+
+
 // Порт из .env (в контейнере NODE_DOCKER_PORT=8080)
 const PORT = process.env.NODE_DOCKER_PORT || 8080;
+require("./app/routes/tour.routes")(app);
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}.`);
 });

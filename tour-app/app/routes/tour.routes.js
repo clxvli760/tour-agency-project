@@ -22,4 +22,5 @@ module.exports = app => {
     router.delete("/", tour.deleteAll);
 
     app.use('/api/tours', router);
+    
 };

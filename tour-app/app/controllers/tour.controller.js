@@ -34,6 +34,7 @@ exports.create = (req, res) => {
 };
 // Retrieve all Tours from the database.
 exports.findAll = (req, res) => {
+    res.send({ message: "GET api/tours" });
 };
 // Find a single Tour with an id
 exports.findOne = (req, res) => {
