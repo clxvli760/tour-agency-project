@@ -2,7 +2,7 @@ const db = require("../models");
 const Tour = db.tour;
 const Op = db.Sequelize.Op;
 
-// Create and Save a new Tour
+// 1. Create and Save a new Tour 
 exports.create = (req, res) => {
     // Validate request
     if (!req.body.name) {
@@ -32,19 +32,107 @@ exports.create = (req, res) => {
             });
         });
 };
-// Retrieve all Tours from the database.
+
+// 2. Retrieve all Tours from the database. 
 exports.findAll = (req, res) => {
-    res.send({ message: "GET api/tours" });
+    const name = req.query.name;
+    var condition = name ? { name: { [Op.iLike]: `%${name}%` } } : null;
+
+    Tour.findAll({ where: condition })
+        .then(data => {
+            res.send(data);
+        })
+        .catch(err => {
+            res.status(500).send({
+                message:
+                    err.message || "Some error occurred while retrieving Tours."
+            });
+        });
 };
-// Find a single Tour with an id
+// 3. Find a single Tour with an id 
 exports.findOne = (req, res) => {
+    const id = req.params.id;
+
+    Tour.findByPk(id)
+        .then(data => {
+            if (data) {
+                res.send(data);
+            } else {
+                res.status(404).send({
+                    message: `Cannot find Tour with id=${id}.`
+                });
+            }
+        })
+        .catch(err => {
+            res.status(500).send({
+                message: "Error retrieving Tour with id=" + id
+            });
+        });
 };
-// Update a Tour by the id in the request
+
+// 4. Update a Tour by the id in the request 
 exports.update = (req, res) => {
+    const id = req.params.id;
+
+    Tour.update(req.body, {
+        where: { id: id }
+    })
+        .then(num => {
+            if (num == 1) {
+                res.send({
+                    message: "Tour was updated successfully."
+                });
+            } else {
+                res.send({
+                    message: `Cannot update Tour with id=${id}. Maybe Tour was not found or req.body is empty!`
+                });
+            }
+        })
+        .catch(err => {
+            res.status(500).send({
+                message: "Error updating Tour with id=" + id
+            });
+        });
 };
-// Delete a Tour with the specified id in the request
+
+// 5. Delete a Tour with the specified id in the request 
 exports.delete = (req, res) => {
+    const id = req.params.id;
+
+    Tour.destroy({
+        where: { id: id }
+    })
+        .then(num => {
+            if (num == 1) {
+                res.send({
+                    message: "Tour was deleted successfully!"
+                });
+            } else {
+                res.send({
+                    message: `Cannot delete Tour with id=${id}. Maybe Tour was not found!`
+                });
+            }
+        })
+        .catch(err => {
+            res.status(500).send({
+                message: "Could not delete Tour with id=" + id
+            });
+        });
 };
-// Delete all Tours from the database.
+
+// 6. Delete all Tours from the database
 exports.deleteAll = (req, res) => {
+    Tour.destroy({
+        where: {},
+        truncate: false
+    })
+        .then(nums => {
+            res.send({ message: `${nums} Tours were deleted successfully!` });
+        })
+        .catch(err => {
+            res.status(500).send({
+                message:
+                    err.message || "Some error occurred while removing all Tours."
+            });
+        });
 };
