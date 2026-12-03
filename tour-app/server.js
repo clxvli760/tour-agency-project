@@ -33,6 +33,12 @@ app.get("/", (req, res) => {
 // Порт из .env (в контейнере NODE_DOCKER_PORT=8080)
 const PORT = process.env.NODE_DOCKER_PORT || 8080;
 require("./app/routes/tour.routes")(app);
+require("./app/routes/country.routes")(app);
+require("./app/routes/tour-operator.routes")(app);
+require("./app/routes/client.routes")(app);
+require("./app/routes/employee.routes")(app);
+require("./app/routes/order.routes")(app);
+require("./app/routes/order-tour.routes")(app);
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}.`);
 });

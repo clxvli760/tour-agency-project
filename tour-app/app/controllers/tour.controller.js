@@ -13,11 +13,17 @@ exports.create = (req, res) => {
     }
 
     // Create a Tour
+    // Create a Tour
     const tour = {
         name: req.body.name,
         description: req.body.description,
         countryCode: req.body.countryCode,
-        operatorCode: req.body.operatorCode
+        operatorCode: req.body.operatorCode,
+        hotel: req.body.hotel,               
+        mealType: req.body.mealType,         
+        arrivalDate: req.body.arrivalDate,   
+        departureDate: req.body.departureDate,
+        price: req.body.price                
     };
 
     // Save Tour in the database
@@ -75,7 +81,7 @@ exports.update = (req, res) => {
     const id = req.params.id;
 
     Tour.update(req.body, {
-        where: { id: id }
+        where: { tourCode: id }
     })
         .then(num => {
             if (num == 1) {
@@ -90,7 +96,7 @@ exports.update = (req, res) => {
         })
         .catch(err => {
             res.status(500).send({
-                message: "Error updating Tour with id=" + id
+                message: "Error updating Tour with code=" + id
             });
         });
 };
