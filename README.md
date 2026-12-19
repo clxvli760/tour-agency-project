@@ -94,3 +94,10 @@ curl -X POST http://localhost:8080/api/tours \
 - Автор: Каджаметова Ниаль
 - Email: nial.kadzhametova@mail.ru
 
+## Благодарности
+
+- [Express](https://expressjs.com/)
+- [Sequelize](https://sequelize.org/)
+- [PostgreSQL](https://www.postgresql.org/)
+- [Swagger UI Express](https://www.npmjs.com/package/swagger-ui-express)
+- [Swagger JSDoc](https://www.npmjs.com/package/swagger-jsdoc)
