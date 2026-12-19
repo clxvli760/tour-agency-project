@@ -41,3 +41,15 @@ exports.deleteAll = (req, res) => {
         .then(nums => res.send({ message: `Удалено клиентов: ${nums}.` }))
         .catch(err => res.status(500).send({ message: err.message }));
 };
+exports.getTotalSpent = (req, res) => {
+    const id = req.params.id;
+    db.sequelize.query(
+        'SELECT SUM(total_amount) AS total_spent FROM orders WHERE client_code = :id',
+        {
+            replacements: { id: id },
+            type: db.Sequelize.QueryTypes.SELECT,
+        }
+    )
+        .then(result => res.send(result[0]))
+        .catch(err => res.status(500).send({ message: err.message }));
+};

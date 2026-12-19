@@ -1,5 +1,6 @@
 const db = require("../models");
 const OrderTour = db.orderTour;
+const Tour = db.tour;
 
 exports.create = (req, res) => {
     OrderTour.create(req.body)
@@ -38,5 +39,19 @@ exports.delete = (req, res) => {
 exports.deleteAll = (req, res) => {
     OrderTour.destroy({ where: {}, truncate: false })
         .then(nums => res.send({ message: `Удалено позиций: ${nums}.` }))
+        .catch(err => res.status(500).send({ message: err.message }));
+};
+exports.getTourDetails = (req, res) => {
+    const { orderNumber, tourCode } = req.params;
+    db.sequelize.query(
+        'SELECT t.hotel, t.price FROM tours t JOIN order_tours ot ON t.tour_code = ot.tour_code WHERE ot.order_number = :orderNumber AND ot.tour_code = :tourCode',
+        {
+            model: Tour,
+            mapToModel: true,
+            replacements: { orderNumber, tourCode },
+            type: db.Sequelize.QueryTypes.SELECT,
+        }
+    )
+        .then(result => res.send(result[0]))
         .catch(err => res.status(500).send({ message: err.message }));
 };

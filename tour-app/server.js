@@ -3,6 +3,8 @@ require("dotenv").config();
 const express = require("express");
 const bodyParser = require("body-parser");
 const cors = require("cors");
+const swaggerUi = require('swagger-ui-express');
+const swaggerJsDoc = require('swagger-jsdoc');
 
 const app = express();
 
@@ -29,9 +31,30 @@ app.get("/", (req, res) => {
 });
 
 
-
-// Порт из .env (в контейнере NODE_DOCKER_PORT=8080)
 const PORT = process.env.NODE_DOCKER_PORT || 8080;
+
+// Swagger setup
+const swaggerOptions = {
+  swaggerDefinition: {
+    openapi: '3.0.0',           
+    info: {
+      title: 'Travel Agency API',
+      version: '1.0.0',
+      description: 'API documentation for the Travel Agency project',
+    },
+    servers: [
+      {
+        url: `http://localhost:${PORT}`,
+      },
+    ],
+  },
+  apis: ['./app/routes/*.routes.js'],
+};
+
+const swaggerDocs = swaggerJsDoc(swaggerOptions);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
+
+
 require("./app/routes/tour.routes")(app);
 require("./app/routes/country.routes")(app);
 require("./app/routes/tour-operator.routes")(app);
@@ -39,6 +62,8 @@ require("./app/routes/client.routes")(app);
 require("./app/routes/employee.routes")(app);
 require("./app/routes/order.routes")(app);
 require("./app/routes/order-tour.routes")(app);
+
+
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}.`);
 });

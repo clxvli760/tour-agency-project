@@ -1,6 +1,8 @@
 const db = require("../models");
 const Tour = db.tour;
+const Country = db.country; 
 const Op = db.Sequelize.Op;
+const QueryTypes = db.Sequelize.QueryTypes; 
 
 // 1. Create and Save a new Tour 
 exports.create = (req, res) => {
@@ -12,7 +14,6 @@ exports.create = (req, res) => {
         return;
     }
 
-    // Create a Tour
     // Create a Tour
     const tour = {
         name: req.body.name,
@@ -141,4 +142,78 @@ exports.deleteAll = (req, res) => {
                     err.message || "Some error occurred while removing all Tours."
             });
         });
+};
+
+// Получить название страны для заданного тура
+exports.getCountryName = (req, res) => {
+    const id = req.params.id;
+
+    db.sequelize.query(
+        `SELECT c.name FROM countries c 
+     JOIN tours t ON c.country_code = t.country_code 
+     WHERE t.tour_code = ${id}`,
+        { type: QueryTypes.SELECT }
+    )
+        .then(result => {
+            // Метод query возвращает массив, берем первый элемент
+            res.send(result[0]);
+        })
+        .catch(err => {
+            res.status(500).send({
+                message: err.message || "Ошибка при получении страны."
+            });
+        });
+};
+// Получить всю запись страны для заданного тура
+exports.getCountryRecord = (req, res) => {
+    const id = req.params.id;
+
+    db.sequelize.query(
+        // Используем :id вместо ${id} и ОДИНАРНЫЕ кавычки
+        'SELECT c.* FROM countries c JOIN tours t ON c.country_code = t.country_code WHERE t.tour_code = :id',
+        {
+            model: Country,
+            mapToModel: true,
+            replacements: { id: id }, 
+            type: QueryTypes.SELECT,
+        }
+    )
+        .then(result => {
+            res.send(result[0]);
+        })
+        .catch(err => {
+            res.status(500).send({ message: err.message });
+        });
+};
+exports.getToursWithOperators = (req, res) => {
+    db.sequelize.query(
+        'SELECT t.name AS tour_name, o.name AS operator_name FROM tours t JOIN tour_operators o ON t.operator_code = o.operator_code',
+        {
+            type: QueryTypes.SELECT 
+        }
+    )
+        .then(result => res.send(result))
+        .catch(err => res.status(500).send({ message: err.message }));
+};
+exports.findAllPaged = async (req, res) => {
+    const page = parseInt(req.query.page) || 1;
+    const size = parseInt(req.query.size) || 10;
+    const offset = (page - 1) * size;
+
+    try {
+        const { count, rows } = await Tour.findAndCountAll({
+            limit: size,
+            offset: offset,
+        });
+
+        res.json({
+            totalItems: count,
+            totalPages: Math.ceil(count / size),
+            currentPage: page,
+            items: rows,
+        });
+    } catch (error) {
+        console.error('Error fetching items:', error);
+        res.status(500).json({ message: 'Internal server error' });
+    }
 };

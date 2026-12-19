@@ -1,5 +1,7 @@
 const db = require("../models");
 const Order = db.order;
+const Client = db.client; 
+
 
 exports.create = (req, res) => {
     Order.create(req.body)
@@ -36,5 +38,32 @@ exports.delete = (req, res) => {
 exports.deleteAll = (req, res) => {
     Order.destroy({ where: {}, truncate: false })
         .then(nums => res.send({ message: `Удалено заказов: ${nums}.` }))
+        .catch(err => res.status(500).send({ message: err.message }));
+};
+
+exports.getClientName = (req, res) => {
+    const id = req.params.id;
+    db.sequelize.query(
+        'SELECT c.full_name FROM clients c JOIN orders o ON c.client_code = o.client_code WHERE o.order_number = :id',
+        {
+            model: Client,
+            mapToModel: false, // нам нужен только один атрибут, маппинг не обязателен
+            replacements: { id: id },
+            type: db.Sequelize.QueryTypes.SELECT,
+        }
+    )
+        .then(result => res.send(result[0]))
+        .catch(err => res.status(500).send({ message: err.message }));
+};
+exports.getToursInOrder = (req, res) => {
+    const id = req.params.id;
+    db.sequelize.query(
+        'SELECT t.name, ot.quantity FROM tours t JOIN order_tours ot ON t.tour_code = ot.tour_code WHERE ot.order_number = :id',
+        {
+            replacements: { id: id },
+            type: db.Sequelize.QueryTypes.SELECT,
+        }
+    )
+        .then(result => res.send(result))
         .catch(err => res.status(500).send({ message: err.message }));
 };
