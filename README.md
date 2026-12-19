@@ -33,7 +33,7 @@ cp .env.sample .env
 ```bash
 docker compose up -d --build
 ```
-Приложение будет доступно по адресу `http://localhost:8080`.
+Приложение будет доступно по адресу `http://localhost:6868`.
 
 ## Использование
 
