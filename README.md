@@ -65,7 +65,7 @@ docker compose up -d --build
 
 Пример запроса на создание тура:
 ```bash
-curl -X POST http://localhost:8080/api/tours \
+curl -X POST http://localhost:6868/api/tours \
   -H "Content-Type: application/json" \
   -d '{
     "title": "Экскурсия по Золотому кольцу",
