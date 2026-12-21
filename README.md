@@ -83,8 +83,7 @@ curl -X POST http://localhost:6868/api/tours \
 - Swagger UI: `http://localhost:6868/api-docs` (после запуска)
 
 ### Схема базы данных
-
-![Схема БД](схема_бд.png)
+<img width="662" height="812" alt="схема_бд" src="https://github.com/user-attachments/assets/d4a6bb9e-9120-4a46-ba8c-3f892c700752" />
 
 ## Контактная информация
 
